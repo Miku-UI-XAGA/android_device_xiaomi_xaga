@@ -5,4 +5,7 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_xaga.mk
+    $(LOCAL_DIR)/lineage_xaga.mk \
+    $(LOCAL_DIR)/miku_xaga.mk
+
+COMMON_LUNCH_CHOICES := miku_xaga-cp2a-userdebug

@@ -34,8 +34,16 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
 
-# Inherit the proprietary files
+# Stock firmware and the optional camera application are enabled for the upstream product.
+ifneq ($(TARGET_PRODUCT),miku_xaga)
 include vendor/xiaomi/xaga/BoardConfigVendor.mk
-
-# Inherit from proprietary files for miuicamera
 -include vendor/xiaomi/miuicamera-xaga/BoardConfig.mk
+else
+# The stock xaga preloader authenticates the MTK certificates after the
+# DTBO table before Android AVB runs. Keep the kernel-built base DTB.
+BOARD_CUSTOM_DTBOIMG_MK := $(DEVICE_PATH)/stock-dtbo.mk
+TARGET_KERNEL_DTBO := xaga-stock-dtbo.img
+TARGET_WITH_KERNEL_SU := false
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/miku/vendor
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/compatibility_matrix.miku.xml
+endif

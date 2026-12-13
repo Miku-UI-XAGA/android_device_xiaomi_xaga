@@ -8,7 +8,9 @@
 $(call inherit-product, device/xiaomi/mt6895-common/mt6895.mk)
 
 # Call the MiuiCamera setup
+ifneq ($(TARGET_PRODUCT),miku_xaga)
 $(call inherit-product-if-exists, vendor/xiaomi/miuicamera-xaga/device.mk)
+endif
 
 # Display
 $(call soong_config_set_bool,surfaceflinger,register_displayservice,true)

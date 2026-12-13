@@ -1,0 +1,13 @@
+# SELinux integration for the Lineage charging HAL shipped by the device tree.
+hal_attribute(lineage_health)
+
+type hal_lineage_health_service, hal_service_type, service_manager_type;
+hal_attribute_service(hal_lineage_health, hal_lineage_health_service)
+binder_call(hal_lineage_health_client, hal_lineage_health_server)
+
+type hal_lineage_health_default, domain;
+hal_server_domain(hal_lineage_health_default, hal_lineage_health)
+
+type hal_lineage_health_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_lineage_health_default)
+binder_call(hal_lineage_health_default, servicemanager)
