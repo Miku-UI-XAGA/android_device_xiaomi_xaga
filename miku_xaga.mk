@@ -9,9 +9,12 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/xiaomi/xaga/device.mk)
 
 MIKU_GAPPS := false
+MIKU_MASTER := widsnoy
 TARGET_EXCLUDE_GBOARD := true
 TARGET_MIKU_BUILD_VARIANT := UNOFFICIAL
 $(call inherit-product, vendor/miku/build/product/miku_product_phone.mk)
+
+DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-miku
 
 ifneq ($(strip $(MIKU_XAGA_DEV_CERTIFICATE)),)
 PRODUCT_DEFAULT_DEV_CERTIFICATE := $(MIKU_XAGA_DEV_CERTIFICATE)
